@@ -71,6 +71,7 @@ export class ToggleBlockView implements NodeView {
   };
 
   private handleToggleHeadClick = (event: MouseEvent) => {
+    event.preventDefault();
     const head = this.contentDOM.querySelector(
       `.${EditorStyleHelper.toggleBlockHead}`
     );
@@ -97,7 +98,6 @@ export class ToggleBlockView implements NodeView {
         event.clientX >= headStartCoords.left &&
         event.clientX <= headEndCoords.left
       ) {
-        event.preventDefault();
         this.handleToggle();
       }
     }
